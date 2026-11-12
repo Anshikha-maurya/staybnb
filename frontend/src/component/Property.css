@@ -1,0 +1,217 @@
+
+/* Property grid container */
+/* .property-section {
+  width: 100%;
+  padding: 24px 5% 50px;
+  background: #fff;
+}
+
+/* Responsive property layout */
+/* .property-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px 22px;
+} */ 
+
+.property-section {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 24px 5% 50px;
+  margin: 0;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.property-grid {
+  display: grid;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px 22px;
+}
+
+
+
+/* Individual property card */
+.property-card {
+  min-width: 0;
+  background: #fff;
+}
+
+/* Property image container */
+.property-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 0.95;
+  overflow: hidden;
+  border-radius: 13px;
+  background: #f2f2f2;
+}
+
+/* Property image */
+.property-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.property-card:hover .property-image img {
+  transform: scale(1.04);
+}
+
+/* Heart icon */
+.favorite {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  filter: drop-shadow(0 1px 2px #555);
+}
+
+.favorite svg {
+  width: 23px;
+  height: 23px;
+  stroke-width: 2;
+}
+
+/* Superhost badge */
+.superhost {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: white;
+  color: #222;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Property information */
+.property-details {
+  padding-top: 12px;
+}
+
+.property-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.property-heading h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Rating */
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  font-size: 12px;
+}
+
+.rating svg {
+  width: 13px;
+  height: 13px;
+  fill: #222;
+  stroke-width: 1;
+}
+
+/* Host, location and dates */
+.property-details p {
+  margin: 5px 0 0;
+  color: #717171;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Price per night */
+.property-details .price {
+  margin-top: 9px;
+  color: #222;
+  font-size: 13px;
+}
+
+.price strong {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Tablet */
+@media (max-width: 1000px) {
+  .property-section {
+    padding-right: 3%;
+    padding-left: 3%;
+  }
+
+  .property-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px 18px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+  .property-section {
+    padding: 18px 16px 35px;
+  }
+
+  .property-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 14px;
+  }
+
+  .property-image {
+    aspect-ratio: 1 / 1;
+  }
+
+  .property-heading h3 {
+    font-size: 12px;
+  }
+
+  .property-details p {
+    font-size: 11px;
+  }
+
+  .favorite {
+    top: 8px;
+    right: 8px;
+  }
+
+  .favorite svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* Very small mobile screens */
+@media (max-width: 380px) {
+  .property-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .property-image {
+    aspect-ratio: 1.1 / 1;
+  }
+
+  .property-heading h3 {
+    font-size: 14px;
+  }
+
+  .property-details p {
+    font-size: 13px;
+  }
+}

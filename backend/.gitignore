@@ -1,0 +1,9 @@
+# Ignore the entire node_modules folder
+node_modules/
+
+# Ignore environment/secret files
+.env
+
+# Ignore package.json (only if you specifically want to hide it)
+package.json
+package-lock.json

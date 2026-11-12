@@ -1,0 +1,539 @@
+
+.navbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 22px;
+  padding: 22px 5% 18px;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+   position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #ffffff;
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #ff385c;
+  font-size: 27px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.logo-symbol {
+  font-size: 32px;
+}
+
+.navbar-links,
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.navbar-link,
+.host-link,
+.globe-link {
+  border: none;
+  border-radius: 25px;
+  background: transparent;
+  padding: 12px;
+  color: #555;
+  cursor: pointer;
+}
+
+.navbar-link.active {
+  color: #222;
+  font-weight: 700;
+}
+
+.navbar-link:hover,
+.host-link:hover,
+.globe-link:hover {
+  background: #f7f7f7;
+}
+
+.navbar-actions {
+  justify-content: flex-end;
+}
+
+.host-link {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.globe-link {
+  display: grid;
+  place-items: center;
+}
+
+.profile-menu {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid #ddd;
+  border-radius: 30px;
+  background: white;
+  cursor: pointer;
+}
+
+.navbar-search {
+  grid-column: 1 / -1;
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  width: min(850px, 100%);
+  min-height: 66px;
+  padding: 7px 8px 7px 18px;
+  border: 1px solid #ddd;
+  border-radius: 40px;
+  box-shadow: 0 2px 8px #00000010;
+}
+
+.search-destination,
+.search-option {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.search-destination span,
+.search-option span {
+  color: #222;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.search-destination input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 12px;
+}
+
+.search-option {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.search-option small {
+  color: #717171;
+  font-size: 12px;
+}
+
+.search-divider {
+  width: 1px;
+  height: 32px;
+  flex-shrink: 0;
+  background: #ddd;
+}
+
+.search-submit {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 50%;
+  background: #ff385c;
+  color: #fff;
+  cursor: pointer;
+}
+
+@media (max-width: 1000px) {
+  .navbar {
+    gap: 12px;
+    padding-right: 3%;
+    padding-left: 3%;
+  }
+
+  .navbar-links {
+    gap: 2px;
+  }
+
+  .navbar-link {
+    padding: 10px 7px;
+    font-size: 12px;
+  }
+
+  .navbar-actions {
+    gap: 4px;
+  }
+}
+
+@media (max-width: 700px) {
+  .navbar {
+    grid-template-columns: 1fr auto;
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .navbar-links,
+  .host-link,
+  .globe-link {
+    display: none;
+  }
+
+  .navbar-search {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 4px;
+    border-radius: 20px;
+    padding: 10px;
+  }
+
+  .search-destination {
+    grid-column: 1 / -1;
+  }
+
+  .search-divider {
+    display: none;
+  }
+
+  .search-option {
+    border-top: 1px solid #eee;
+    padding: 10px 5px;
+  }
+
+  .search-destination,
+  .search-option {
+    min-width: 0;
+  }
+
+  .search-submit {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (max-width: 380px) {
+  .navbar {
+    padding: 12px 10px;
+  }
+
+  .navbar-logo {
+    font-size: 23px;
+  }
+
+  .profile-menu {
+    gap: 5px;
+    padding: 7px;
+  }
+
+  .search-destination,
+  .search-option {
+    padding-right: 3px;
+    padding-left: 3px;
+  }
+
+  .search-destination input,
+  .search-option small {
+    font-size: 10px;
+  }
+  
+
+.profile-dropdown {
+  position: relative;
+  z-index: 1000;
+}
+
+.profile-dropdown details {
+  position: relative;
+}
+
+.profile-menu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 10px 15px;
+  border: 1px solid #ddd;
+  border-radius: 30px;
+  background: white;
+  cursor: pointer;
+  list-style: none;
+}
+
+.profile-menu::-webkit-details-marker {
+  display: none;
+}
+
+.profile-popup {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 200px;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+.profile-popup a {
+  display: block;
+  width: 100%;
+  padding: 14px 16px;
+  box-sizing: border-box;
+  color: #222;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.profile-popup a:first-child {
+  font-weight: bold;
+}
+
+.profile-popup a:hover {
+  background: #f7f7f7;
+}
+
+/* hhg */
+
+
+/* Airbnb Profile Popup */
+.navbar .profile-dropdown {
+  position: relative;
+}
+
+.navbar .profile-dropdown details {
+  position: relative;
+}
+
+.navbar .profile-dropdown .profile-popup {
+  position: absolute;
+  top: 55px;
+  right: 0;
+
+  width: 240px;
+  display: flex;
+  flex-direction: column;
+
+  background-color: #ffffff;
+  border: 1px solid #ebebeb;
+  border-radius: 14px;
+
+  padding: 8px 0;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+
+  z-index: 9999;
+}
+
+.navbar .profile-dropdown .profile-popup a,
+.navbar .profile-dropdown .profile-popup button {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 14px 18px;
+  margin: 0;
+
+  border: none;
+  background: transparent;
+
+  color: #222222;
+  font-size: 14px;
+  font-family: inherit;
+  text-align: left;
+  text-decoration: none;
+
+  cursor: pointer;
+}
+
+.navbar .profile-dropdown .profile-popup a:hover,
+.navbar .profile-dropdown .profile-popup button:hover {
+  background-color: #f7f7f7;
+}
+
+.navbar .profile-dropdown .profile-popup .popup-signup {
+  font-weight: 600;
+}
+
+.navbar .profile-dropdown .profile-popup hr {
+  width: 100%;
+  border: none;
+  border-top: 1px solid #eeeeee;
+  margin: 5px 0;
+}
+
+
+
+
+}
+
+
+@media (max-width: 700px) {
+  .navbar {
+    grid-template-columns: 1fr auto;
+    padding: 14px 16px;
+    gap: 14px;
+  }
+
+  .navbar-links,
+  .host-link,
+  .globe-link {
+    display: none;
+  }
+
+  .navbar-logo {
+    font-size: 25px;
+  }
+
+  .logo-symbol {
+    font-size: 29px;
+  }
+
+  .navbar-actions {
+    justify-content: flex-end;
+  }
+
+  .profile-menu {
+    gap: 12px;
+    padding: 9px 12px;
+  }
+
+  .navbar-search {
+    grid-column: 1 / -1;
+    width: 100%;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 3px;
+    border-radius: 22px;
+    padding: 10px;
+  }
+
+  .search-destination {
+    grid-column: 1 / -1;
+    border-bottom: 1px solid #eee;
+  }
+
+  .search-divider {
+    display: none;
+  }
+
+  .search-option {
+    border-top: none;
+    padding: 10px 5px;
+    min-width: 0;
+  }
+
+  .search-option small {
+    font-size: 11px;
+  }
+
+  .search-submit {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (max-width: 380px) {
+  .navbar {
+    padding: 12px 10px;
+  }
+
+  .navbar-logo {
+    font-size: 23px;
+  }
+
+  .profile-menu {
+    gap: 8px;
+    padding: 7px 10px;
+  }
+
+  .search-destination,
+  .search-option {
+    padding-left: 3px;
+    padding-right: 3px;
+  }
+
+  .search-option small,
+  .search-destination input {
+    font-size: 10px;
+  }
+
+  .search-submit {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+.profile-dropdown {
+  position: relative;
+  z-index: 1000;
+}
+
+.profile-dropdown details {
+  position: relative;
+}
+
+.profile-menu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 10px 15px;
+  border: 1px solid #ddd;
+  border-radius: 30px;
+  background: white;
+  cursor: pointer;
+  list-style: none;
+}
+
+.profile-menu::-webkit-details-marker {
+  display: none;
+}
+
+.profile-popup {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 240px;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 14px;
+  padding: 8px 0;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+  z-index: 9999;
+}
+
+.profile-popup a,
+.profile-popup button {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 18px;
+  border: none;
+  background: transparent;
+  color: #222;
+  font-size: 14px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.profile-popup a:hover,
+.profile-popup button:hover {
+  background: #f7f7f7;
+}
+
