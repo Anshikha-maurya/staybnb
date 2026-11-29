@@ -19,3 +19,15 @@ export async function authMiddleware(req, res, next) {
     res.status(500).json({ message: "error in middleware" });
   }
 }
+
+
+export  function autherize(...allowedUser) {
+  return (req, res, next) => {
+    if (!req.user || !allowedUser.includes(req.user.role)) {
+      return res.status(403).json({ message: "Access denied" });
+    }
+    next();
+  };
+};
+
+

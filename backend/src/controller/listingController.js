@@ -3,15 +3,93 @@ import cloudinary from "../../utils/cloudinary.js";
 import fs from "fs";
 import user from "../model/userModel.js";
 
+// export async function createListing(req, res) {
+//   try {
+//     // console.log("FILE:", req.file);
+//     // console.log("BODY:", req.body);
+
+//     const { path } = req.files;
+
+//     // Upload image to Cloudinary
+//     // const result = await cloudinary.uploader.upload(path);
+//     const images = [];
+
+// for (const file of req.files) {
+//   const result = await cloudinary.uploader.upload(file.path);
+//   images.push(result.secure_url);
+// }
+
+//     const { title, description, price, location, category, userId } = req.body;
+
+//     // Create listing
+//     const newListing = new listing({
+//       title,
+//       description,
+//       price,
+//       location,
+//       category,
+//       owner: userId,
+//       images: result.secure_url,
+//       cloudinary_id: result.public_id,
+//     });
+
+//     // Save listing
+//     await newListing.save();
+
+//     // Remove image from local uploads folder
+//     fs.unlinkSync(path);
+
+//     res.status(201).json({
+//       message: "property listing created successfully",
+//       listing: newListing,
+//     });
+//   } catch (error) {
+//     console.log("controller/listingController.js-->()", error);
+
+//     res.status(500).json({
+//       message: "error when creating new listing",
+//       error: error.message,
+//     });
+//   }
+// }
+
 export async function createListing(req, res) {
   try {
-    // console.log("FILE:", req.file);
-    // console.log("BODY:", req.body);
+    console.log("FILES:", req.files);
+    console.log("BODY:", req.body);
 
-    const { path } = req.file;
+    if (!req.files || req.files.length === 0) {
+      return res.status(400).json({
+        message: "Please upload at least one image",
+      });
+    }
 
-    // Upload image to Cloudinary
-    const result = await cloudinary.uploader.upload(path);
+    const images = [];
+    const cloudinaryIds = [];
+
+    // Upload multiple images to Cloudinary
+    // for (const file of req.files) {
+    //   const result = await cloudinary.uploader.upload(file.path);
+
+    //   images.push(result.secure_url);
+    //   cloudinaryIds.push(result.public_id);
+
+    //   // Delete local image after successful upload
+    //   fs.unlinkSync(file.path);
+    // }
+    for (const file of req.files) {
+      console.log("Uploading:", file.path);
+
+      const result = await cloudinary.uploader.upload(file.path, {
+        resource_type: "image",
+        timeout: 120000,
+      });
+
+      // console.log("Cloudinary Result:", result.secure_url);
+
+      images.push(result.secure_url);
+      cloudinaryIds.push(result.public_id);
+    }
 
     const { title, description, price, location, category, userId } = req.body;
 
@@ -23,25 +101,21 @@ export async function createListing(req, res) {
       location,
       category,
       owner: userId,
-      images: result.secure_url,
-      cloudinary_id: result.public_id,
+      images: images,
+      cloudinary_id: cloudinaryIds,
     });
 
-    // Save listing
     await newListing.save();
 
-    // Remove image from local uploads folder
-    fs.unlinkSync(path);
-
-    res.status(201).json({
-      message: "property listing created successfully",
+    return res.status(201).json({
+      message: "Property listing created successfully",
       listing: newListing,
     });
   } catch (error) {
-    console.log("controller/listingController.js-->()", error);
+    console.log("Create Listing Error:", error);
 
-    res.status(500).json({
-      message: "error when creating new listing",
+    return res.status(500).json({
+      message: "Error when creating new listing",
       error: error.message,
     });
   }
@@ -134,7 +208,7 @@ export async function updateListingById(req, res) {
     Listing.price = price ?? Listing.price;
     Listing.location = location ?? Listing.location;
     Listing.category = category ?? Listing.category;
-    const  files=req.file;
+    const files = req.file;
     // If new image is uploaded
     console.log("Uploaded files:", files);
     console.log("Total images:", files?.length);
@@ -172,8 +246,6 @@ export async function updateListingById(req, res) {
     });
   }
 }
-
-
 
 // export async function updateListingById(req, res) {
 //   try {
@@ -249,3 +321,92 @@ export async function updateListingById(req, res) {
 //     });
 //   }
 // }
+
+// filter category
+export async function filterByCategory(req, res) {
+  try {
+    const { category } = req.query;
+    let filter = {};
+    if (category) {
+      filter.category = {
+        $regex: `^${category}$`,
+        $options: "i",
+      };
+    }
+    const listings = await listing.find(filter);
+    res.status(200).json({
+      success: true,
+      listings,
+    });
+  } catch (error) {
+    console.log("filterByCategory error:", error);
+    return res.status(500).json({
+      message: "Error filterByCategory listing",
+      error: error.message,
+    });
+  }
+}
+
+export async function findCategory(req, res) {
+  try {
+    const categories = await listing.distinct("category");
+    res.status(200).json({
+      success: true,
+      categories,
+    });
+  } catch (error) {
+    console.log("findCategory error:", error);
+    return res.status(500).json({
+      message: "Error findCategory listing",
+      error: error.message,
+    });
+  }
+}
+
+// export async function findLocation(req, res) {
+//   try {
+//     const location = await listing.distinct("location");
+//     // console.log("location")
+//      res.status(200).json({
+//       success: true,
+//       location,
+//     });
+//   } catch (error) {
+//      console.log("findCategory error:", error);
+//     return res.status(500).json({
+//       message: "Error findCategory listing",
+//       error: error.message,
+//     });
+//   }
+
+// }
+
+// find by location
+export async function findLocation(req, res) {
+  try {
+    const { location } = req.query;
+    const filter = {};
+    if (location && location !== "All") {
+      filter.location = {
+        $regex: location.trim(),
+        $options: "i",
+      };
+    }
+    // console.log("location-->", location);
+    const destinations  = await listing.distinct("location",filter);
+    // console.log("listing", listing);
+    res.status(200).json({
+      success: true,
+      destinations,
+    });
+  } catch (error) {
+    console.error("getFilteredListings error:", error);
+    res.status(500).json({
+      message: "Error fetching filtered listings",
+      error: error.message,
+    });
+  }
+}
+
+
+

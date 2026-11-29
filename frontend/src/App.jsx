@@ -32,6 +32,10 @@ function App() {
           <Route path="/" element={<HomePage />}></Route>
           <Route path="/Signup" element={<Signup/>}></Route>
           <Route path="/Login" element={<Login/>}></Route>
+          <Route
+  path="/findByCategory/:category"
+  element={<HomePage />}
+/>
           <Route path="/property/:id" element={<PropertyDetails />} />
         </Routes>
       </Router>

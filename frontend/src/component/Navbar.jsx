@@ -1,9 +1,179 @@
-import { Link } from "react-router-dom";
-import { Search, Menu, UserRound, Globe } from "lucide-react";
-import { useState } from "react";
-// import Signup from "../Pages/Signup.jsx";
-// import Login from "../Pages/Login.jsx";
+// import "./Navbar.css";
+// import { Link } from "react-router-dom";
+// import { Search, Menu, UserRound, Globe } from "lucide-react";
+// import { useState, useEffect } from "react";
+// import Api from "../api/ConnectApi.jsx";
+// import { useNavigate } from "react-router-dom";
+
+
+// function Navbar() {
+//   const [destination, setDestination] = useState("");
+//   const [locations, setLocations] = useState([]);
+//   const [showDestinations, setShowDestinations] = useState(false);
+//   const [checkIn, setCheckIn] = useState("");
+// const [checkOut, setCheckOut] = useState("");
+//   const navigate = useNavigate();
+//   const handleSearch = () => {
+//   //   console.log("Check In:", checkIn);
+//   // console.log("Check Out:", checkOut);
+//   // if (!destination.trim()) {
+//   //   alert("Please select a location");
+//   //   return;
+//   // }else 
+//   if (!checkIn || !checkOut) {
+//     alert("Please select check-in and check-out dates");
+//     return;
+//   }
+
+//   if (checkOut <= checkIn) {
+//     alert("Check-out date must be after check-in date");
+//     return;
+//   }
+
+
+//   // navigate(`/?location=${encodeURIComponent(destination)}`);
+//   navigate(
+//   `/?location=${encodeURIComponent(destination)}&checkIn=${checkIn}&checkOut=${checkOut}`
+// );
+// };
+//   useEffect(() => {
+//     if (!destination.trim()) {
+//       setLocations([]);
+//       return;
+//     }
+
+//     const fetchLocations = async () => {
+//       try {
+//         const res = await Api.get("/destination", {
+//           params: {
+//             location: destination,
+//           },
+//         });
+
+//         if (res.data.success) {
+//           setLocations(res.data.destinations);
+//         }
+//       } catch (error) {
+//         console.log("Location Error:", error);
+//       }
+//     };
+
+//     fetchLocations();
+//   }, [destination]);
+
+//   return (
+//     <header className="navbar">
+//       {/* Logo */}
+//       <Link to="/" className="navbar-logo">
+//         <span className="logo-symbol">⌂</span>
+//         <span>staybnb</span>
+//       </Link>
+
+//       {/* Navigation */}
+//       <nav className="navbar-links">
+//         <button className="navbar-link active">Stays</button>
+//         <button className="navbar-link">Experiences</button>
+//         <button className="navbar-link">Online Experiences</button>
+//       </nav>
+
+
+      
+
+//       {/* Right Actions */}
+//       <div className="navbar-actions">{/* Your profile and other buttons */}</div>
+
+//       {/* All search elements must stay inside this div */}
+//       <div className="navbar-search">
+//         <div className="search-section destination-section">
+//           <label>Where</label>
+//           <input
+//             type="text"
+//             placeholder="Search destinations"
+//             value={destination}
+//             onFocus={() => setShowDestinations(true)}
+//             onChange={(e) => {
+//               setDestination(e.target.value);
+//               setShowDestinations(true);
+//             }}
+//           />
+
+//           {showDestinations && destination.trim() && (
+//             <div className="destination-dropdown">
+//               {locations.length > 0 ? (
+//                 locations.map((place) => (
+//                   <div
+//                     key={place}
+//                     className="destination-option"
+//                     onMouseDown={() => {
+//                       setDestination(place);
+//                       setShowDestinations(false);
+//                     }}
+//                   >
+//                     📍 {place}
+//                   </div>
+//                 ))
+//               ) : (
+//                 <p>No locations found</p>
+//               )}
+//             </div>
+//           )}
+//         </div>
+
+//         <div className="search-divider" />
+
+//         <div className="search-section date-section">
+//           <label>Check in</label>
+//           <input type="date"  values={checkIn} onChange={(e) => setCheckIn(e.target.value)} />
+//           <small>Add dates</small>
+//         </div>
+
+//         <div className="search-divider" />
+
+//         <div className="search-section date-section">
+//           <label>Check out</label>
+//           <input type="date"  values={checkOut} onChange={(e) => setCheckOut(e.target.value)} />
+//           <small>Add dates</small>
+//         </div>
+
+//         <div className="search-divider" />
+
+//         <div className="search-section guests-section">
+//           <label>Who</label>
+//           <select>
+//             <option value="1">1 Guest</option>
+//             <option value="2">2 Guests</option>
+//             <option value="3">3 Guests</option>
+//           </select>
+//           <small>Add guests</small>
+//         </div>
+
+//         <button className="search-submit" onClick={handleSearch}>
+//           <Search size={21} />
+//         </button>
+//       </div>
+//     </header>
+//   );
+// }
+// export default Navbar;
+
+
+
+
+
+
+
+
+
+
+
+
+
 import "./Navbar.css";
+import { Link, useNavigate } from "react-router-dom";
+import { Search, Menu, UserRound, Globe } from "lucide-react";
+import { useState, useEffect } from "react";
+import Api from "../api/ConnectApi.jsx";
+
 const popupStyle = {
   display: "block",
   width: "100%",
@@ -20,30 +190,83 @@ const popupStyle = {
 
 function Navbar() {
   const [destination, setDestination] = useState("");
+  const [locations, setLocations] = useState([]);
+  const [showDestinations, setShowDestinations] = useState(false);
+  const [checkIn, setCheckIn] = useState("");
+  const [checkOut, setCheckOut] = useState("");
+  const [guests, setGuests] = useState("1");
 
-  function handleSearch() {
-    alert(destination.trim() ? `Searching for ${destination}` : "Please enter a destination");
-  }
+  const navigate = useNavigate();
+
+  const handleSearch = () => {
+    if (!checkIn || !checkOut) {
+      alert("Please select check-in and check-out dates");
+      return;
+    }
+
+    if (checkOut <= checkIn) {
+      alert("Check-out date must be after check-in date");
+      return;
+    }
+
+    navigate(
+      `/?location=${encodeURIComponent(destination)}&checkIn=${checkIn}&checkOut=${checkOut}&guests=${guests}`
+    );
+  };
+
+  useEffect(() => {
+    if (!destination.trim()) {
+      setLocations([]);
+      return;
+    }
+
+    const fetchLocations = async () => {
+      try {
+        const res = await Api.get("/destination", {
+          params: {
+            location: destination,
+          },
+        });
+
+        if (res.data.success) {
+          setLocations(res.data.destinations);
+        }
+      } catch (error) {
+        console.log("Location Error:", error);
+      }
+    };
+
+    fetchLocations();
+  }, [destination]);
 
   return (
     <header className="navbar">
-      <a href="/" className="navbar-logo">
-        <span className="logo-symbol">⌂</span>
-        <span>airbnb</span>
-      </a>
 
+      {/* Logo */}
+      <Link to="/" className="navbar-logo">
+        <span className="logo-symbol">⌂</span>
+        <span>staybnb</span>
+      </Link>
+
+      {/* Navigation */}
       <nav className="navbar-links">
         <button className="navbar-link active">Stays</button>
         <button className="navbar-link">Experiences</button>
         <button className="navbar-link">Online Experiences</button>
       </nav>
 
+      {/* Right Actions */}
       <div className="navbar-actions">
-        <button className="host-link">Become a host</button>
+
+        <button className="host-link">
+          Become a host
+        </button>
+
         <button className="globe-link" aria-label="Language">
           <Globe size={20} />
         </button>
 
+        {/* Profile Dropdown */}
         <div className="profile-dropdown">
           <details>
             <summary className="profile-menu" aria-label="Profile menu">
@@ -51,22 +274,8 @@ function Navbar() {
               <UserRound size={25} />
             </summary>
 
-            <div
-              style={{
-                position: "absolute",
-                top: "55px",
-                right: "0",
-                width: "240px",
-                background: "#ffffff",
-                borderRadius: "12px",
-                boxShadow: "0 4px 20px rgba(0,0,0,0.15)",
-                border: "1px solid #eeeeee",
-                padding: "8px 0",
-                zIndex: 9999,
-                display: "flex",
-                flexDirection: "column",
-              }}
-            >
+            <div className="profile-dropdown-content">
+
               <Link to="/signup" style={popupStyle}>
                 Sign up
               </Link>
@@ -75,58 +284,115 @@ function Navbar() {
                 Log in
               </Link>
 
-              <hr
-                style={{
-                  border: "none",
-                  borderTop: "1px solid #eeeeee",
-                  margin: "6px 0",
-                }}
-              />
+              <hr />
 
-              <button style={popupStyle}>Log out</button>
+              <button style={popupStyle}>
+                Log out
+              </button>
+
             </div>
           </details>
         </div>
       </div>
 
+      {/* Search Section */}
       <div className="navbar-search">
-        <label className="search-destination">
-          <span>Where</span>
+
+        {/* Destination */}
+        <div className="search-section destination-section">
+          <label>Where</label>
+
           <input
             type="text"
             placeholder="Search destinations"
             value={destination}
-            onChange={(e) => setDestination(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") handleSearch();
+            onFocus={() => setShowDestinations(true)}
+            onChange={(e) => {
+              setDestination(e.target.value);
+              setShowDestinations(true);
             }}
           />
-        </label>
+
+          {showDestinations && destination.trim() && (
+            <div className="destination-dropdown">
+              {locations.length > 0 ? (
+                locations.map((place) => (
+                  <div
+                    key={place}
+                    className="destination-option"
+                    onMouseDown={() => {
+                      setDestination(place);
+                      setShowDestinations(false);
+                    }}
+                  >
+                    📍 {place}
+                  </div>
+                ))
+              ) : (
+                <p>No locations found</p>
+              )}
+            </div>
+          )}
+        </div>
 
         <div className="search-divider" />
 
-        <button className="search-option">
-          <span>Check in</span>
+        {/* Check In */}
+        <div className="search-section date-section">
+          <label>Check in</label>
+
+          <input
+            type="date"
+            value={checkIn}
+            onChange={(e) => setCheckIn(e.target.value)}
+          />
+
           <small>Add dates</small>
-        </button>
+        </div>
 
         <div className="search-divider" />
 
-        <button className="search-option">
-          <span>Check out</span>
+        {/* Check Out */}
+        <div className="search-section date-section">
+          <label>Check out</label>
+
+          <input
+            type="date"
+            value={checkOut}
+            onChange={(e) => setCheckOut(e.target.value)}
+          />
+
           <small>Add dates</small>
-        </button>
+        </div>
 
         <div className="search-divider" />
 
-        <button className="search-option">
-          <span>Who</span>
+        {/* Guests */}
+        <div className="search-section guests-section">
+          <label>Who</label>
+
+          <select
+            value={guests}
+            onChange={(e) => setGuests(e.target.value)}
+          >
+            <option value="1">1 Guest</option>
+            <option value="2">2 Guests</option>
+            <option value="3">3 Guests</option>
+            <option value="4">4 Guests</option>
+            <option value="5">5 Guests</option>
+          </select>
+
           <small>Add guests</small>
-        </button>
+        </div>
 
-        <button className="search-submit" onClick={handleSearch} aria-label="Search stays">
+        <button
+          className="search-submit"
+          onClick={handleSearch}
+          aria-label="Search stays"
+        >
           <Search size={21} />
         </button>
+
       </div>
     </header>
   );
