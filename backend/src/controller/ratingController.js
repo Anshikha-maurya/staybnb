@@ -1,4 +1,4 @@
-import Rating from "../models/ratingModel.js";
+import Rating from "../model/ratingModel.js";
 import mongoose from "mongoose";
 export async function listingRating(req,res) {
   try {
