@@ -1,4 +1,4 @@
-import Booking from "../model/BookingModel.js";
+import Booking from "../model/bookingModel.js";
 import Listing from "../model/listingModel.js";
 
 // Create Booking
