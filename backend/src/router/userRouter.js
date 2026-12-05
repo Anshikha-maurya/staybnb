@@ -29,7 +29,7 @@ router.delete("/delete/:id", deleteById);
 router.post("/createListing",authMiddleware,autherize("admin","host"), upload.array("images",5), createListing);
 router.delete("/deletedImages/:id", authMiddleware,autherize("admin","host"),deleteImageFromCloudinary);
 router.get("/getAll",getAllListing);
-router.get("/getlisting/:id",authMiddleware,autherize("admin","host"),getListingById);
+router.get("/getlisting/:id",authMiddleware,autherize("admin","host","guest"),getListingById);
 router.put("/updateListing/:id", authMiddleware,autherize("admin","host"),upload.array("images", 5),updateListingById);
 router.get("/findByCategory",authMiddleware,autherize("admin","host","guest"),filterByCategory);
 router.get("/category",findCategory);

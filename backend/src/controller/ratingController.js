@@ -1,4 +1,4 @@
-import rating from "../model/ratingModel.js";
+import Rating from "../models/ratingModel.js";
 import mongoose from "mongoose";
 export async function listingRating(req,res) {
   try {
@@ -22,13 +22,13 @@ export async function listingRating(req,res) {
     }
 
     // Check existing rating
-    const existingRating = await rating.findOne({
+    const existingRating = await Rating.findOne({
       listing: listingId,
       user: userId,
     });
 
     if (existingRating) {
-      existingRating.rating = Number(rating);
+      existingRating.Rating = Number(rating);
       await existingRating.save();
 
       return res.status(200).json({
@@ -108,7 +108,7 @@ export async function getUserRatingById(req, res) {
     const { listingId } = req.params;
     const userId = req.user._id;
 
-    const rating = await rating.findOne({
+    const rating = await Rating.findOne({
       listing: listingId,
       user: userId,
     });

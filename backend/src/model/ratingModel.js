@@ -27,5 +27,5 @@ ratingSchema.index(
   { unique: true }
 );
 
-const rating = mongoose.model("rating",ratingSchema);
-export default rating;
+const Rating = mongoose.model("Rating",ratingSchema);
+export default Rating;
