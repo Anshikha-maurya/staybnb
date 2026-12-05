@@ -12,7 +12,10 @@ app.use((req, res, next) => {
     next();
 });
 app.use(cors({
-    origin: "https://staybnb-frontend-u813.onrender.com",
+    origin: [
+        "http://localhost:5173",
+        "https://staybnb-frontend-u813.onrender.com"
+    ],
     credentials: true
 }));
 app.use(express.json());
