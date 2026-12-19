@@ -22,7 +22,7 @@ export async function login(req,res){
             const token = jwt.sign({userId:User._id,role:User.role},process.env.jwt,{expiresIn:"1hrs"});
 
             res.status(200).cookie("jwt",token,{  httpOnly: true, 
-        secure: true, }).json({message:"userLogin successfully",token,userId:User._id,Role:User.role});
+        secure: true,  sameSite: "none" }).json({message:"userLogin successfully",token,userId:User._id,Role:User.role});
 
     } catch (error) {
         console.log("contorller/loginController.js/login()==>",error);
