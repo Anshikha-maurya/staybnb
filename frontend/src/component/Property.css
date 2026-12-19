@@ -215,3 +215,54 @@
     font-size: 13px;
   }
 }
+
+
+
+.property-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.property-heading h3 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.property-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  font-size: 14px;
+  color: #222;
+}
+
+.rating-star {
+  color: #f5a623;
+  font-size: 17px;
+}
+.property-rating {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.rating-star {
+  color: #f5a623;
+  font-size: 17px;
+}
+
+.total-ratings {
+  color: #717171;
+  font-size: 13px;
+}
+
+.property-details-link{
+   text-decoration: none;
+  /* color: #000000;
+  font-weight: 600; */
+}

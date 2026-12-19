@@ -73,7 +73,7 @@ export async function deleteAllUser(req, res) {
 
 export async function updateUser(req, res) {
   try {
-    const User = await user.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    const User = await user.findByIdAndUpdate(req.params.id, req.body, {returnDocument: "after"});
     // console.log(User);
     res.status(200).json({ message: "update  user ", user: User });
   } catch (error) {

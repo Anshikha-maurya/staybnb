@@ -4,6 +4,7 @@ import Api from "../api/ConnectApi.jsx";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useSearchParams } from "react-router-dom";
+import { Star } from "lucide-react";
 
 function PropertyGrid() {
   const [listings, setListings] = useState([]);
@@ -61,15 +62,40 @@ function PropertyGrid() {
           }
         }
         // const data = res.data;
-        console.log("63 property->", res.data);
+        // console.log("63 property->", res.data);
 
         // const listingData = Array.isArray(data) ? data : (data.listings ?? data.Listing ?? []);
 
         // setListings(listingData);
         const data = res.data.Listing || res.data.listings || res.data.listing || [];
-        console.log("Final Listing:", data);
-        console.log("Total Listing:", data.length);
-        setListings(Array.isArray(data) ? data : []);
+        // console.log("Final Listing:", data);
+        // console.log("Total Listing:", data.length);
+
+        // setListings(Array.isArray(data) ? data : []);
+
+        const listingsWithRatings = await Promise.all(
+          data.map(async (item) => {
+            try {
+              const ratingRes = await Api.get(`/getAverageRating/${item._id}`);
+
+              return {
+                ...item,
+                averageRating: ratingRes.data.averageRating,
+                 totalRatings: ratingRes.data.totalRatings,
+              };
+            } catch (error) {
+              console.error("Rating fetch error:", item._id, error.response?.status);
+
+              return {
+                ...item,
+                averageRating: 0,
+              };
+            }
+          }),
+        );
+
+        setListings(listingsWithRatings);
+        // setListings(updatedListings);
       } catch (err) {
         console.log("Fetch Listing Error:", err);
         setError("Unable to fetch listings");
@@ -119,6 +145,12 @@ function PropertyGrid() {
               <div className="property-details">
                 <div className="property-heading">
                   <h3>{item.title}</h3>
+                  <div className="property-rating">
+                    {/* <span className="rating-star">★</span> */}
+                    <Star size={16} fill="#F5A623" color="#F5A623" />
+                    <span>{item.averageRating ? item.averageRating.toFixed(1) : "0.0"}</span>
+                    <span className="total-ratings">({item.totalRatings || 0})</span>
+                  </div>
                 </div>
 
                 <p>{item.location}</p>

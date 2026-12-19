@@ -10,11 +10,17 @@ export async function authMiddleware(req, res, next) {
   try {
     const decode = jwt.verify(token, secretKey);
     req.user = decode;
-    console.log(req.user);
+    // console.log(req.user);
     next();
   } catch (error) {
     //Incase of expired jwt or invalid token kill the token and clear the cookie
-    res.clearCookie("token");
+    // res.clearCookie("token");
+    res.clearCookie("jwt",{
+      httpOnly: true,
+      sameSite: "lax",
+       secure: false
+    });
+    console.log("Auth error:", error);
     console.log("middleware/authmiddleare.js/authMiddleare()-->", error);
     res.status(500).json({ message: "error in middleware" });
   }

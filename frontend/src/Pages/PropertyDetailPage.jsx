@@ -4,6 +4,7 @@ import { Heart, Share, MapPin, ArrowLeft, ShieldCheck } from "lucide-react";
 
 import Api from "../api/ConnectApi.jsx";
 import "./PropertyDetailPage.css";
+import Rating from "../component/Rating.jsx";
 
 function PropertyDetails() {
   const { id } = useParams();
@@ -171,6 +172,7 @@ function PropertyDetails() {
             <h2>About this place</h2>
             <p>{property.description}</p>
           </div>
+          <Rating listingId={id} isLoggedIn={true} />
 
           <hr />
 

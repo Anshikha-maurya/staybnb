@@ -1,0 +1,532 @@
+
+.online-page {
+  min-height: 100vh;
+  background: #fff;
+  color: #222;
+}
+
+.online-hero {
+  background: linear-gradient(120deg, #fff3ef, #fff9f6);
+  text-align: center;
+  padding: 65px 20px 55px;
+}
+
+.online-hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #e35b50;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+.online-hero h1 {
+  font-size: 40px;
+  margin: 0 0 13px;
+  font-weight: 700;
+}
+
+.online-hero > p {
+  color: #717171;
+  font-size: 16px;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.online-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  max-width: 470px;
+  margin: 28px auto 0;
+  padding: 14px 19px;
+  border: 1px solid #ddd;
+  border-radius: 35px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+}
+
+.online-search svg {
+  color: #717171;
+  flex-shrink: 0;
+}
+
+.online-search input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 14px;
+  background: transparent;
+}
+
+.online-container {
+  max-width: 1250px;
+  margin: auto;
+  padding: 42px 25px 65px;
+}
+
+.online-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.online-heading h2 {
+  font-size: 26px;
+  margin: 0 0 8px;
+}
+
+.online-heading p {
+  color: #717171;
+  font-size: 14px;
+  margin: 0;
+}
+
+.online-count {
+  color: #717171;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.online-categories {
+  display: flex;
+  gap: 11px;
+  overflow-x: auto;
+  margin: 27px 0 32px;
+  padding-bottom: 8px;
+  scrollbar-width: thin;
+}
+
+.online-category {
+  padding: 11px 19px;
+  border: 1px solid #ddd;
+  border-radius: 25px;
+  background: white;
+  color: #444;
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.online-category:hover,
+.online-category.active {
+  background: #222;
+  color: white;
+  border-color: #222;
+}
+
+.online-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 23px;
+}
+
+.online-card {
+  min-width: 0;
+  cursor: pointer;
+}
+
+.online-image {
+  height: 235px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #f5f5f5;
+}
+
+.online-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.online-card:hover .online-image img {
+  transform: scale(1.05);
+}
+
+.online-live {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  background: white;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.online-info {
+  padding-top: 13px;
+}
+
+.online-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.online-title-row h3 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.online-rating {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.online-host-name {
+  font-size: 14px;
+  color: #717171;
+  margin: 9px 0;
+}
+
+.online-duration {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #717171;
+  font-size: 14px;
+  margin: 8px 0;
+}
+
+.online-price {
+  font-size: 14px;
+  margin: 12px 0;
+}
+
+.online-price strong {
+  font-size: 17px;
+}
+
+.online-view-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  color: #e35b50;
+  padding: 8px 0;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.online-view-btn:hover {
+  color: #bd4037;
+}
+
+.online-empty {
+  text-align: center;
+  padding: 65px 20px;
+}
+
+.online-empty p {
+  color: #717171;
+}
+
+.online-empty button {
+  background: #222;
+  color: white;
+  padding: 11px 22px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.online-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.58);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.online-modal {
+  position: relative;
+  background: white;
+  width: 100%;
+  max-width: 650px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 17px;
+}
+
+.online-modal-close {
+  position: absolute;
+  z-index: 2;
+  top: 13px;
+  right: 13px;
+  width: 37px;
+  height: 37px;
+  border: none;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.online-modal-image {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  display: block;
+}
+
+.online-modal-content {
+  padding: 25px;
+}
+
+.online-modal-category {
+  color: #e35b50;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.online-modal-content h2 {
+  font-size: 25px;
+  margin: 9px 0 15px;
+}
+
+.online-modal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 14px;
+}
+
+.online-modal-meta span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.online-description {
+  color: #717171;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 18px 0;
+}
+
+.online-host-profile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+  padding: 17px 0;
+}
+
+.online-host-profile img {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.online-host-profile span {
+  color: #717171;
+  font-size: 12px;
+}
+
+.online-host-profile h3 {
+  margin: 3px 0;
+  font-size: 16px;
+}
+
+.online-host-profile p {
+  color: #717171;
+  margin: 0;
+  font-size: 13px;
+}
+
+.online-host-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 17px;
+}
+
+.online-host-details p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: #555;
+}
+
+.online-host-about {
+  color: #717171;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.online-booking {
+  border-top: 1px solid #eee;
+  padding-top: 18px;
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.online-booking strong {
+  font-size: 22px;
+}
+
+.online-booking span {
+  color: #717171;
+  font-size: 14px;
+}
+
+.online-booking label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.online-booking input {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.online-booking button,
+.online-success button {
+  background: #e35b50;
+  color: white;
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.online-booking button:hover,
+.online-success button:hover {
+  background: #c9443b;
+}
+
+.online-booking button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.online-success {
+  padding: 55px 30px;
+  text-align: center;
+}
+
+.online-success-icon {
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 20px;
+  background: #e8f7ed;
+  color: #219653;
+  border-radius: 50%;
+  font-size: 32px;
+}
+
+.online-success h2 {
+  font-size: 25px;
+}
+
+.online-success p {
+  color: #717171;
+  line-height: 1.6;
+}
+
+.online-success-date {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+}
+
+.online-success button {
+  margin: 15px 0;
+  padding: 13px 24px;
+}
+
+.online-success small {
+  display: block;
+  color: #888;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .online-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .online-hero {
+    padding: 48px 18px;
+  }
+
+  .online-hero h1 {
+    font-size: 29px;
+  }
+
+  .online-container {
+    padding: 30px 17px 45px;
+  }
+
+  .online-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .online-heading h2 {
+    font-size: 22px;
+  }
+
+  .online-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .online-image {
+    height: 245px;
+  }
+
+  .online-modal-overlay {
+    padding: 10px;
+  }
+
+  .online-modal-image {
+    height: 200px;
+  }
+
+  .online-modal-content {
+    padding: 19px;
+  }
+
+  .online-modal-content h2 {
+    font-size: 21px;
+  }
+}

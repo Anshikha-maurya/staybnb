@@ -1,9 +1,11 @@
 import Rating from "../model/ratingModel.js";
 import mongoose from "mongoose";
-export async function listingRating(req,res) {
+export async function createRating(req,res) {
   try {
     const { listingId, rating } = req.body;
-    const userId = req.user._id;
+    const userId = req.user.userId||req.user.id;
+    // console.log("req.user=>", req.user);
+    // console.log("req.user.id",req.user?.userId);
 
     // Validate listing ID
     if (!mongoose.Types.ObjectId.isValid(listingId)) {
@@ -28,7 +30,7 @@ export async function listingRating(req,res) {
     });
 
     if (existingRating) {
-      existingRating.Rating = Number(rating);
+      existingRating.rating = Number(rating);
       await existingRating.save();
 
       return res.status(200).json({
@@ -39,9 +41,9 @@ export async function listingRating(req,res) {
     }
 
     // Create new rating
-    const newRating = await rating.create({
+    const newRating = await Rating.create({
       listing: listingId,
-      userId: userId,
+      user: userId,
       rating: Number(rating),
     });
 
@@ -103,10 +105,44 @@ export async function getRating(req, res) {
   }
 }
 
+// export async function getUserRatingById(req, res) {
+//   try {
+//     const { listingId } = req.params;
+//     // const userId =req.user.userId||req.user.id;
+//     console.log("listingId=>", listingId);
+//     console.log("req.user=>", req.user);
+
+//     const rating = await Rating.findOne({
+//       listing: listingId,
+//       user: userId,
+//     });
+
+//     return res.status(200).json({
+//       success: true,
+//       rating: rating ? rating.rating : 0,
+//     });
+//   } catch (error) {
+//     console.error("Get User Rating Error:", error);
+
+//     return res.status(500).json({
+//       success: false,
+//       message: "Internal server error",
+//     });
+//   }
+// }
+
 export async function getUserRatingById(req, res) {
   try {
     const { listingId } = req.params;
-    const userId = req.user._id;
+
+    if (!mongoose.Types.ObjectId.isValid(listingId)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid listing ID",
+      });
+    }
+
+    const userId = req.user.userId || req.user.id;
 
     const rating = await Rating.findOne({
       listing: listingId,
@@ -117,6 +153,7 @@ export async function getUserRatingById(req, res) {
       success: true,
       rating: rating ? rating.rating : 0,
     });
+
   } catch (error) {
     console.error("Get User Rating Error:", error);
 

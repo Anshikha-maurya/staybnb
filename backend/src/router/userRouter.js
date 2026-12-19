@@ -13,7 +13,7 @@ import { createListing, deleteImageFromCloudinary, filterByCategory, findCategor
 import upload from "../middleware/multerMiddleware.js";
 import { createBooking, searchListings } from "../controller/bookingController.js";
 import { autherize, authMiddleware } from "../middleware/authMiddleware.js";
-import { getUserRatingById, listingRating, getRating } from "../controller/ratingController.js";
+import { getUserRatingById, getRating, createRating } from "../controller/ratingController.js";
 const router = express.Router();
 
 router.post("/createUser", createUser);
@@ -31,7 +31,7 @@ router.delete("/deletedImages/:id", authMiddleware,autherize("admin","host"),del
 router.get("/getAll",getAllListing);
 router.get("/getlisting/:id",authMiddleware,autherize("admin","host","guest"),getListingById);
 router.put("/updateListing/:id", authMiddleware,autherize("admin","host"),upload.array("images", 5),updateListingById);
-router.get("/findByCategory",authMiddleware,autherize("admin","host","guest"),filterByCategory);
+router.get("/findByCategory",filterByCategory);
 router.get("/category",findCategory);
 router.get("/destination",authMiddleware,autherize("admin","host","guest"),findLocation);
 
@@ -45,8 +45,8 @@ router.get("/searchListing",authMiddleware,autherize("guest"),searchListings);
 
 
 // rating
-router.post("/Rating", authMiddleware,autherize("guest"),listingRating);
-router.get("/getUserRating/:listingId", authMiddleware,autherize("guest"), getUserRatingById);
-router.get("/getAverageRating/:listingId", authMiddleware,autherize("admin","host","guest"),getRating);
+router.post("/Rating", authMiddleware,autherize("guest","host"),createRating);
+router.get("/getUserRating/:listingId",authMiddleware,getUserRatingById);
+router.get("/getAverageRating/:listingId",getRating);
 
 export default router;

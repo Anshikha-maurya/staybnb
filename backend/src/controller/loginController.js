@@ -6,7 +6,7 @@ export async function login(req,res){
             const {email,password} = req.body;
             const User = await user.findOne({email});
             // console.log(User);
-            User
+            // User
             if(!User){
                 return res.status(401).json({message:"Authentication failed"});
 
@@ -19,7 +19,7 @@ export async function login(req,res){
                  
             }
             // create jwt Token
-            const token = jwt.sign({userId:User._id,role:User.role},process.env.jwt,{expiresIn:"1hr"});
+            const token = jwt.sign({userId:User._id,role:User.role},process.env.jwt,{expiresIn:"1hrs"});
 
             res.status(200).cookie("jwt",token,{  httpOnly: true, 
         secure: true, }).json({message:"userLogin successfully",token,userId:User._id,Role:User.role});
